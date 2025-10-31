@@ -49,6 +49,7 @@ fun MainScreen(modifer: Modifier = Modifier){
     }
 }
 
+//Primera
 @Composable
 fun PrimeraPantalla(modifier: Modifier = Modifier){
     Column(
@@ -93,6 +94,7 @@ fun PrimeraPantalla(modifier: Modifier = Modifier){
     }
 }
 
+//Segunda
 
 @Composable
 fun SegundaPantalla(modifier: Modifier = Modifier){
@@ -126,6 +128,7 @@ fun SegundaPantalla(modifier: Modifier = Modifier){
     }
 }
 
+//Tercera
 
 @Composable
 fun TerceraPantalla(modifier: Modifier = Modifier) {
