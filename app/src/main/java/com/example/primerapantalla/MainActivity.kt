@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,14 +43,14 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen(modifer: Modifier = Modifier){
     Scaffold(modifier = Modifier.fillMaxSize()){ innerPadding ->
-        DisplayContent(
+        PrimeraPantalla(
             modifier = Modifier.padding(innerPadding)
         )
     }
 }
 
 @Composable
-fun DisplayContent(modifier: Modifier = Modifier){
+fun PrimeraPantalla(modifier: Modifier = Modifier){
     Column(
         modifier = modifier.fillMaxSize().padding(16.dp)
     ){
@@ -93,10 +94,43 @@ fun DisplayContent(modifier: Modifier = Modifier){
 }
 
 
+@Composable
+fun SegundaPantalla(modifier: Modifier = Modifier){
+    Column(
+        modifier = Modifier
+            .fillMaxSize(),
+
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.okey),
+            contentDescription = null,
+            modifier = modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = "All tasks completed",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = "Nice work!",
+            fontSize = 16.sp
+        )
+    }
+}
+
+
 @Preview(showBackground = true)
 @Composable
 fun DisplayContentPreview() {
     PrimeraPantallaTheme {
-        DisplayContent();
+        SegundaPantalla();
     }
 }
