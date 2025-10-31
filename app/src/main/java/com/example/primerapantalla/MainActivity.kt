@@ -7,20 +7,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -133,34 +130,70 @@ fun SegundaPantalla(modifier: Modifier = Modifier){
 @Composable
 fun TerceraPantalla(modifier: Modifier = Modifier) {
 
-    Column(Modifier.fillMaxSize()) {
+    Column(
+        modifier = Modifier.fillMaxSize()
+    ) {
 
-        Row(Modifier.weight(1f)) {
-            Caja("Text composable", "Displays text and follows the recommended Material Design guidelines.", Color(0xFFEADDFF))
-            Caja("Image composable", "Creates a composable that lays out and draws a given Painter class object.", Color(0xFFD0BCFF))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.5f)
+        ) {
+            Caja(
+                titulo = "Text composable",
+                descripcion = "Displays text and follows the recommended Material Design guidelines.",
+                colorFondo = Color(0xFFEADDFF),
+                modifier = Modifier.fillMaxWidth(0.5f)
+            )
+
+            Caja(
+                titulo = "Image composable",
+                descripcion = "Creates a composable that lays out and draws a given Painter class object.",
+                colorFondo = Color(0xFFD0BCFF),
+                modifier = Modifier.fillMaxWidth()
+            )
         }
 
-        Row(Modifier.weight(1f)) {
-            Caja("Row composable", "A layout composable that places its children in a horizontal sequence.", Color(0xFFB69DF8))
-            Caja("Column composable", "A layout composable that places its children in a vertical sequence.", Color(0xFFF6EDFF))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight()
+        ) {
+            Caja(
+                titulo = "Row composable",
+                descripcion = "A layout composable that places its children in a horizontal sequence.",
+                colorFondo = Color(0xFFB69DF8),
+                modifier = Modifier.fillMaxWidth(0.5f)
+            )
+
+            Caja(
+                titulo = "Column composable",
+                descripcion = "A layout composable that places its children in a vertical sequence.",
+                colorFondo = Color(0xFFF6EDFF),
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
 
 @Composable
-fun Caja(titulo: String, descripcion: String, colorFondo: Color) {
+fun Caja(
+    titulo: String,
+    descripcion: String,
+    colorFondo: Color,
+    modifier: Modifier = Modifier
+) {
     Column(
-        modifier = Modifier
-            .weight(1f)
+        modifier = modifier
             .fillMaxHeight()
             .background(colorFondo)
             .padding(16.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(titulo, fontWeight = FontWeight.Bold)
+        Text(text = titulo, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
-        Text(descripcion, textAlign = TextAlign.Center)
+        Text(text = descripcion)
     }
 }
 
@@ -170,6 +203,6 @@ fun Caja(titulo: String, descripcion: String, colorFondo: Color) {
 @Composable
 fun DisplayContentPreview() {
     PrimeraPantallaTheme {
-        TerceraPantalla();
+        PrimeraPantalla();
     }
 }
