@@ -5,8 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -127,10 +130,46 @@ fun SegundaPantalla(modifier: Modifier = Modifier){
 }
 
 
+@Composable
+fun TerceraPantalla(modifier: Modifier = Modifier) {
+
+    Column(Modifier.fillMaxSize()) {
+
+        Row(Modifier.weight(1f)) {
+            Caja("Text composable", "Displays text and follows the recommended Material Design guidelines.", Color(0xFFEADDFF))
+            Caja("Image composable", "Creates a composable that lays out and draws a given Painter class object.", Color(0xFFD0BCFF))
+        }
+
+        Row(Modifier.weight(1f)) {
+            Caja("Row composable", "A layout composable that places its children in a horizontal sequence.", Color(0xFFB69DF8))
+            Caja("Column composable", "A layout composable that places its children in a vertical sequence.", Color(0xFFF6EDFF))
+        }
+    }
+}
+
+@Composable
+fun Caja(titulo: String, descripcion: String, colorFondo: Color) {
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .background(colorFondo)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(titulo, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(8.dp))
+        Text(descripcion, textAlign = TextAlign.Center)
+    }
+}
+
+
+
 @Preview(showBackground = true)
 @Composable
 fun DisplayContentPreview() {
     PrimeraPantallaTheme {
-        SegundaPantalla();
+        TerceraPantalla();
     }
 }
